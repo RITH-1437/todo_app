@@ -142,9 +142,9 @@ $toast = getToast();
 $pageTitle   = 'Dashboard';
 $headScripts = ['https://cdn.jsdelivr.net/npm/chart.js'];
 $pageScripts = [
-    '../assets/js/app.js',
-    '../assets/js/chart.js',
-    '../assets/js/comments.js',
+    '../assets/js/app.min.js',
+    '../assets/js/chart.min.js',
+    '../assets/js/comments.min.js',
 ];
 
 require '../includes/layouts/app.php';

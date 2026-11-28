@@ -11,7 +11,7 @@
 
     <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-3"></div>
 
-    <script src="../../assets/js/toast.js"></script>
+    <script src="../../assets/js/toast.min.js"></script>
     <?php foreach ($pageScripts ?? [] as $src): ?>
         <script src="<?= htmlspecialchars($src) ?>"></script>
     <?php endforeach; ?>

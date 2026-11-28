@@ -36,7 +36,7 @@ if (isset($_POST['login'])) {
 }
 
 $pageTitle   = 'Login';
-$pageScripts = ['../../assets/js/login.js'];
+$pageScripts = ['../../assets/js/login.min.js'];
 require '../../includes/layouts/auth.php';
 ?>
 

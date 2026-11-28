@@ -25,8 +25,8 @@
         </script>
     <?php endif; ?>
 
-    <script src="../assets/js/toast.js"></script>
-    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/toast.min.js"></script>
+    <script src="../assets/js/theme.min.js"></script>
     <?php foreach ($pageScripts ?? [] as $src): ?>
         <script src="<?= htmlspecialchars($src) ?>"></script>
     <?php endforeach; ?>

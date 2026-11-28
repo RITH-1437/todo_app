@@ -169,7 +169,7 @@ if (isset($_POST['create_task'])) {
 
     <title>Create Task</title>
 
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.min.css">
 
     <script>
         tailwind.config = {
@@ -308,8 +308,8 @@ if (isset($_POST['create_task'])) {
 
     <div id="toast-container" class="fixed top-4 left-4 right-4 z-50 space-y-3 sm:top-5 sm:left-auto sm:right-5"></div>
 
-    <script src="../../assets/js/toast.js"></script>
-    <script src="../../assets/js/create-task.js"></script>
+    <script src="../../assets/js/toast.min.js"></script>
+    <script src="../../assets/js/create-task.min.js"></script>
 
     <?php if ($formError): ?>
         <script>

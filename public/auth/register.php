@@ -48,7 +48,7 @@ if (isset($_POST['register'])) {
 }
 
 $pageTitle   = 'Register';
-$pageScripts = ['../../assets/js/register.js'];
+$pageScripts = ['../../assets/js/register.min.js'];
 require '../../includes/layouts/auth.php';
 ?>
 
