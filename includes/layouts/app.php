@@ -31,6 +31,7 @@
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/modern.min.css">
     <?php if (!empty($headScripts)): foreach ($headScripts as $src): ?>
         <script src="<?= htmlspecialchars($src) ?>"></script>
     <?php endforeach; endif; ?>
@@ -58,7 +59,7 @@
 
             <!-- Profile menu -->
             <div class="relative">
-                <button id="profile-menu-button" type="button"
+                <button id="profile-menu-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open profile menu"
                         class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.07] px-3 py-2 text-white shadow-[0_18px_45px_rgba(15,23,42,0.20)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-blue-500/20">
                     <img src="<?= htmlspecialchars($userAvatarUrl) ?>"
                          onerror="this.onerror=null;this.src='<?= htmlspecialchars($defaultAvatarUrl) ?>';"

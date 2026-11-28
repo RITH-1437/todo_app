@@ -97,6 +97,7 @@ if (isset($_POST['update_task'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Task</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../../assets/css/modern.min.css">
     <link rel="stylesheet" href="../../assets/css/style.min.css">
 </head>
 <body id="body" class="bg-gray-100 min-h-screen py-10 px-5 transition">

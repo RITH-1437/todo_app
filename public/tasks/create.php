@@ -188,6 +188,7 @@ if (isset($_POST['create_task'])) {
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../../assets/css/modern.min.css">
 
 </head>
 

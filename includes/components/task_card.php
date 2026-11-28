@@ -34,7 +34,7 @@
 
                 <?php if (!empty($task['due_date'])): ?>
                     <span class="task-badge task-badge--due <?= $isOverdue ? 'task-badge--overdue-due' : '' ?>">
-                        <img src="../assets/images/date.png" alt="" class="task-badge__icon" aria-hidden="true">
+                        <svg class="task-badge__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
                         <?= formatDate($task['due_date']) ?>
                     </span>
                 <?php endif; ?>
@@ -54,14 +54,20 @@
                 <?= htmlspecialchars($task['status']) ?>
             </span>
             <div class="task-card__btns">
-                <a href="tasks/edit.php?id=<?= (int) $task['id'] ?>" class="task-btn task-btn--edit">
-                    Edit
-                </a>
-                <!-- POST-based delete for CSRF safety -->
+                <!-- Quick complete: no need to open the edit form -->
+                <form method="POST" action="tasks/toggle.php" class="inline">
+                    <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
+                    <button type="submit" class="task-btn task-btn--done"
+                            aria-label="<?= $task['status'] === 'completed' ? 'Reopen task' : 'Mark task complete' ?>">
+                        <?= $task['status'] === 'completed' ? '↺ Reopen' : '✓ Complete' ?>
+                    </button>
+                </form>
+                <a href="tasks/edit.php?id=<?= (int) $task['id'] ?>" class="task-btn task-btn--edit"
+                   aria-label="Edit task">Edit</a>
                 <form method="POST" action="tasks/delete.php" class="inline"
                       onsubmit="return confirm('Delete this task?')">
                     <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
-                    <button type="submit" class="task-btn task-btn--delete">Delete</button>
+                    <button type="submit" class="task-btn task-btn--delete" aria-label="Delete task">Delete</button>
                 </form>
             </div>
         </div>
@@ -71,7 +77,7 @@
     <div class="mt-5">
         <form method="POST" action="comments/store.php" class="comment-form">
             <input type="hidden" name="task_id" value="<?= (int) $task['id'] ?>">
-            <input type="text" name="message" placeholder="Add comment…" required
+            <input type="text" name="message" placeholder="Add comment…" aria-label="Add a comment" required
                    class="comment-input <?= $isOverdue ? 'overdue-input' : '' ?>">
             <button type="submit" class="comment-submit comment-button">Add</button>
         </form>

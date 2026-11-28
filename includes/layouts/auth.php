@@ -15,6 +15,7 @@
     <title><?= htmlspecialchars($pageTitle ?? 'Auth') ?> — <?= APP_NAME ?></title>
     <link rel="stylesheet" href="../../assets/css/style.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../../assets/css/modern.min.css">
 </head>
 
 <body class="min-h-screen bg-gradient-to-br from-[#0b1120] via-[#111827] to-black flex items-center justify-center px-5">

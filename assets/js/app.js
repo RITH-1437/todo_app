@@ -85,7 +85,7 @@ function enableDarkMode(persistPreference = false) {
             card.classList.add('bg-gray-800');
         }
     });
-    taskTitles.forEach(t => { if (!t.closest('.overdue-task-card')) t.classList.replace('text-gray-800', 'text-white'); });
+    taskTitles.forEach(t => { if (!t.closest('.task-card--overdue')) t.classList.replace('text-gray-800', 'text-white'); });
     taskDescriptions.forEach(d => d.classList.replace('text-gray-600', 'text-gray-300'));
     if (noTasksCard)  { noTasksCard.classList.remove('bg-white'); noTasksCard.classList.add('bg-gray-800'); }
     if (noTasksText)  noTasksText.classList.replace('text-gray-500', 'text-gray-300');
@@ -108,7 +108,7 @@ function disableDarkMode(persistPreference = false) {
             card.classList.add('bg-white');
         }
     });
-    taskTitles.forEach(t => { if (!t.closest('.overdue-task-card')) t.classList.replace('text-white', 'text-gray-800'); });
+    taskTitles.forEach(t => { if (!t.closest('.task-card--overdue')) t.classList.replace('text-white', 'text-gray-800'); });
     taskDescriptions.forEach(d => d.classList.replace('text-gray-300', 'text-gray-600'));
     if (noTasksCard)  { noTasksCard.classList.remove('bg-gray-800'); noTasksCard.classList.add('bg-white'); }
     if (noTasksText)  noTasksText.classList.replace('text-gray-300', 'text-gray-500');
@@ -137,8 +137,11 @@ if (themeToggle) {
 
 // ── Profile menu dropdown ─────────────────────────────────────────────────────
 if (profileMenuButton && profileDropdown) {
+    profileMenuButton.setAttribute('aria-expanded', 'false');
     profileMenuButton.addEventListener('click', e => {
         e.stopPropagation();
+        const open = profileDropdown.classList.contains('pointer-events-none');
+        profileMenuButton.setAttribute('aria-expanded', String(open));
         profileDropdown.classList.toggle('pointer-events-none');
         profileDropdown.classList.toggle('opacity-0');
         profileDropdown.classList.toggle('translate-y-2');
@@ -148,6 +151,7 @@ if (profileMenuButton && profileDropdown) {
     document.addEventListener('click', e => {
         if (!profileDropdown.contains(e.target) && !profileMenuButton.contains(e.target)) {
             profileDropdown.classList.add('pointer-events-none', 'opacity-0', 'translate-y-2', 'scale-95');
+            profileMenuButton.setAttribute('aria-expanded', 'false');
         }
     });
 }
@@ -161,6 +165,17 @@ if (sortSelect) {
         const search = searchInput?.value.trim() || '';
         if (search) url.searchParams.set('search', search);
         else url.searchParams.delete('search');
+        window.location.href = url.toString();
+    });
+}
+
+// ── Category filter ───────────────────────────────────────────────────────────
+const categorySelect = document.getElementById('category-select');
+if (categorySelect) {
+    categorySelect.addEventListener('change', () => {
+        const url = new URL(window.location.href);
+        if (categorySelect.value) url.searchParams.set('category', categorySelect.value);
+        else url.searchParams.delete('category');
         window.location.href = url.toString();
     });
 }
@@ -200,6 +215,7 @@ function updateDashboardUrl(query) {
 }
 
 function updateFilterLinks(search) {
+    const activeStatus = new URL(window.location.href).searchParams.get('status') || '';
     document.querySelectorAll('[data-status-filter]').forEach(link => {
         const url = new URL(link.getAttribute('href'), window.location.href);
         const status = link.dataset.statusFilter || '';
@@ -209,7 +225,10 @@ function updateFilterLinks(search) {
         else url.searchParams.delete('search');
 
         if (sortSelect?.value) url.searchParams.set('sort', sortSelect.value);
+        if (categorySelect?.value) url.searchParams.set('category', categorySelect.value);
+        else url.searchParams.delete('category');
         link.href = `${url.pathname}${url.search}`;
+        link.classList.toggle('is-active', status === activeStatus);
     });
 }
 

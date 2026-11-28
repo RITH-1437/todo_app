@@ -320,6 +320,7 @@ $isDark = $themePreference === 'dark';
         }
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/modern.min.css">
 </head>
 
 <body id="body" data-theme="<?= htmlspecialchars($themePreference) ?>" class="<?= $isDark ? 'bg-slate-950 text-white' : 'bg-gray-100 text-slate-900' ?> min-h-screen transition duration-300">

@@ -10,8 +10,9 @@
  */
 ?>
 <div id="<?= htmlspecialchars($id) ?>"
+     data-accent="<?= htmlspecialchars($color) ?>"
      class="analytics-card relative group overflow-hidden bg-white/[0.07] backdrop-blur-xl border border-white/10 rounded-2xl flex min-h-[172px] h-full flex-col justify-between items-start p-7 lg:p-8 shadow-[0_20px_60px_rgba(15,23,42,0.35)] transition-all duration-300 hover:-translate-y-1.5 hover:border-<?= $color ?>-400/30 hover:shadow-[0_24px_70px_rgba(var(--tw-shadow-color),0.22)]">
-    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-<?= $color ?>-400/40 to-transparent"></div>
+    <div class="absolute inset-x-0 top-0 h-px"></div>
     <h3 class="stat-label text-slate-300 text-sm font-medium uppercase tracking-[0.18em] mb-4 transition-colors duration-300">
         <?= htmlspecialchars($label) ?>
     </h3>

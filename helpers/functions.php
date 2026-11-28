@@ -65,6 +65,22 @@ function getToast(): ?array
 // ── Date / Task helpers ───────────────────────────────────────────────────────
 
 /**
+ * Human-friendly relative time, e.g. "3m ago", "2h ago", "yesterday".
+ */
+function timeAgo(?string $datetime): string
+{
+    if (!$datetime) return '';
+    $timestamp = strtotime($datetime);
+    if ($timestamp === false) return htmlspecialchars($datetime);
+
+    $seconds = max(0, time() - $timestamp);
+    foreach ([['y', 31536000], ['mo', 2592000], ['w', 604800], ['d', 86400], ['h', 3600], ['m', 60]] as [$unit, $length]) {
+        if ($seconds >= $length) return (int) floor($seconds / $length) . $unit . ' ago';
+    }
+    return 'just now';
+}
+
+/**
  * Format a date string (e.g. '2025-06-01' → 'Jun 01, 2025').
  */
 function formatDate(string $date, string $format = 'M d, Y'): string

@@ -1,0 +1,229 @@
+/* ============================================================
+   TodoApp · Modern UI layer
+   Solid colors only (no gradients), glass surfaces, light + navy.
+   Loaded after Tailwind; selectors are prefixed so they win.
+   ============================================================ */
+:root {
+  --r-lg: 22px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --accent: #5949e6;
+  --accent-2: #0e9fbd;
+  --live: #65a30d;
+  --wip: #e08a00;
+  --danger: #d1495b;
+  --on-accent: #fff;
+}
+html[data-theme="light"] {
+  --bg: #eef1fb;
+  --bg-deep: #e4e8f8;
+  --surface: rgba(255, 255, 255, .74);
+  --surface-strong: rgba(255, 255, 255, .94);
+  --border: rgba(255, 255, 255, .88);
+  --text: #171a33;
+  --text-2: #50568a;
+  --text-3: #7d84ad;
+  --soft: rgba(89, 73, 230, .10);
+  --shadow: 0 12px 38px rgba(46, 52, 120, .12);
+  --shadow-hover: 0 22px 52px rgba(46, 52, 120, .20);
+  --track: rgba(88, 96, 150, .16);
+  --orb-a: rgba(89, 73, 230, .20);
+  --orb-b: rgba(14, 159, 189, .16);
+}
+html[data-theme="dark"] {
+  --bg: #0d1a35;
+  --bg-deep: #081329;
+  --surface: rgba(20, 38, 76, .72);
+  --surface-strong: rgba(14, 27, 58, .94);
+  --border: rgba(180, 205, 255, .16);
+  --text: #edf3ff;
+  --text-2: #a9bce0;
+  --text-3: #8095c0;
+  --soft: rgba(168, 193, 255, .16);
+  --shadow: 0 16px 44px rgba(2, 8, 24, .45);
+  --shadow-hover: 0 26px 56px rgba(2, 8, 24, .58);
+  --track: rgba(180, 205, 255, .14);
+  --accent: #a8c1ff;
+  --accent-2: #67d0d8;
+  --live: #a3e635;
+  --wip: #ffc45c;
+  --danger: #ff8fa3;
+  --on-accent: #0d1a35;
+  --orb-a: rgba(70, 110, 230, .32);
+  --orb-b: rgba(20, 160, 210, .24);
+}
+
+/* Ambient solid-color orbs (transform-only motion) */
+body[data-theme]::before, body[data-theme]::after {
+  content: ""; position: fixed; z-index: -1; width: 42vmax; height: 42vmax;
+  border-radius: 50%; filter: blur(70px); pointer-events: none; will-change: transform;
+}
+body[data-theme]::before { top: -18vmax; left: -12vmax; background: var(--orb-a); animation: todo-float-a 28s ease-in-out infinite alternate; }
+body[data-theme]::after { bottom: -20vmax; right: -10vmax; background: var(--orb-b); animation: todo-float-b 32s ease-in-out infinite alternate; }
+@keyframes todo-float-a { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.1); } }
+@keyframes todo-float-b { to { transform: translate3d(-8vmax, -6vmax, 0) scale(1.12); } }
+
+body[data-theme] {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  min-height: 100vh;
+  transition: background-color .35s ease, color .35s ease;
+}
+
+/* Headings & copy */
+body[data-theme] #app-title,
+body[data-theme] .chart-title,
+body[data-theme] .task-card__title,
+body[data-theme] .comment-heading,
+body[data-theme] h1, body[data-theme] h2, body[data-theme] h3 {
+  color: var(--text) !important;
+}
+body[data-theme] #welcome-text,
+body[data-theme] .stat-label,
+body[data-theme] .task-card__desc,
+body[data-theme] .comment-time,
+body[data-theme] .no-tasks-text {
+  color: var(--text-2) !important;
+}
+
+/* Shared surfaces */
+body[data-theme] :is(.analytics-card, .chart-card, .task-card, #no-tasks, #profile-dropdown, #profile-menu-button) {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+  color: var(--text) !important;
+  border-radius: var(--r-lg) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+body[data-theme] .analytics-card,
+body[data-theme] .chart-card,
+body[data-theme] .task-card,
+body[data-theme] #no-tasks { animation: todo-rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+body[data-theme] .task-card { padding: 22px !important; transition: transform .25s, box-shadow .25s, border-color .25s !important; }
+body[data-theme] .task-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover) !important; }
+body[data-theme] .task-card--overdue { border-color: color-mix(in srgb, var(--danger) 48%, var(--border)) !important; }
+body[data-theme] .chart-card { padding: 28px !important; }
+
+/* Analytics cards: solid accent stripe instead of a gradient */
+body[data-theme] .analytics-card > div:first-child {
+  background: var(--accent) !important;
+  opacity: .85;
+  height: 2px !important;
+}
+body[data-theme] .analytics-card[data-accent="green"] > div:first-child { background: var(--live) !important; }
+body[data-theme] .analytics-card[data-accent="yellow"] > div:first-child { background: var(--wip) !important; }
+body[data-theme] .analytics-card[data-accent="red"] > div:first-child { background: var(--danger) !important; }
+body[data-theme] [data-stat-value] { font-variant-numeric: tabular-nums; }
+
+/* Search & form controls */
+body[data-theme] .search-input,
+body[data-theme] .comment-input,
+body[data-theme] input[type="text"],
+body[data-theme] input[type="email"],
+body[data-theme] input[type="password"],
+body[data-theme] input[type="date"],
+body[data-theme] input[type="file"],
+body[data-theme] textarea,
+body[data-theme] select {
+  background: var(--surface-strong) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+body[data-theme] :is(.search-input, .comment-input, input, textarea, select):focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--soft) !important;
+}
+body[data-theme] ::placeholder { color: var(--text-3) !important; }
+body[data-theme] label { color: var(--text-2) !important; }
+
+/* Buttons */
+body[data-theme] :is(.task-btn, .comment-submit, .comment-button, .btn) {
+  border-radius: var(--r-sm) !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  padding: 8px 14px !important;
+  border: 1px solid var(--border) !important;
+  transition: transform .2s, box-shadow .2s, background .2s, color .2s !important;
+}
+body[data-theme] :is(.task-btn, .comment-submit, .comment-button, .btn):hover { transform: translateY(-2px); }
+body[data-theme] .task-btn--edit { background: var(--soft) !important; color: var(--accent) !important; }
+body[data-theme] .task-btn--delete { background: color-mix(in srgb, var(--danger) 12%, transparent) !important; color: var(--danger) !important; }
+body[data-theme] .task-btn--done { background: color-mix(in srgb, var(--live) 14%, transparent) !important; color: var(--live) !important; }
+body[data-theme] .btn--accent { background: var(--accent) !important; color: var(--on-accent) !important; border-color: transparent !important; }
+body[data-theme] .btn--accent:hover { box-shadow: var(--shadow-hover) !important; }
+body[data-theme] .comment-submit,
+body[data-theme] .comment-button { background: var(--accent) !important; color: var(--on-accent) !important; border-color: transparent !important; }
+
+/* Primary action links (Add New Task / Save) — Tailwind bg utilities are overridden by data attribute */
+body[data-theme] a[href="tasks/create.php"],
+body[data-theme] button[type="submit"]:not(.comment-button):not(.comment-submit):not(.task-btn) {
+  border-radius: var(--r-sm) !important;
+}
+
+/* Badges */
+body[data-theme] :is(.task-badge, .task-status-badge) {
+  border-radius: 99px !important;
+  font-size: 11.5px !important;
+  font-weight: 650 !important;
+  color: var(--text-2) !important;
+  background: var(--soft) !important;
+  border: 1px solid var(--border) !important;
+}
+body[data-theme] .task-badge--priority-high { color: var(--danger) !important; background: color-mix(in srgb, var(--danger) 14%, transparent) !important; }
+body[data-theme] .task-badge--priority-medium { color: var(--wip) !important; background: color-mix(in srgb, var(--wip) 14%, transparent) !important; }
+body[data-theme] .task-badge--priority-low,
+body[data-theme] .task-status-badge--done { color: var(--live) !important; background: color-mix(in srgb, var(--live) 14%, transparent) !important; }
+body[data-theme] .task-badge--late { color: var(--danger) !important; background: color-mix(in srgb, var(--danger) 14%, transparent) !important; }
+body[data-theme] .task-badge__icon { width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; }
+
+/* Comments */
+body[data-theme] .comment-card,
+body[data-theme] .comment-box {
+  background: color-mix(in srgb, var(--surface) 70%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-md) !important;
+  padding: 12px 14px !important;
+}
+body[data-theme] .comment-message { color: var(--text) !important; }
+body[data-theme] .comment-action-btn { color: var(--text-3) !important; border-radius: var(--r-sm) !important; }
+body[data-theme] .comment-action-btn:hover { color: var(--accent) !important; background: var(--soft) !important; }
+
+/* Filter chips & dropdown */
+body[data-theme] [data-status-filter] {
+  border-radius: 99px !important;
+  border: 1px solid var(--border) !important;
+  padding: 8px 16px !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  color: var(--text-2) !important;
+  background: var(--surface) !important;
+  transition: transform .2s, background .2s, color .2s !important;
+}
+body[data-theme] [data-status-filter]:hover { transform: translateY(-2px); color: var(--text) !important; }
+body[data-theme] [data-status-filter].is-active {
+  color: var(--on-accent) !important;
+  background: var(--accent) !important;
+  border-color: transparent !important;
+}
+body[data-theme] #sort-select { border-radius: var(--r-sm) !important; }
+
+/* Toast */
+body[data-theme] #toast-container > div {
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow) !important;
+  border: 1px solid var(--border) !important;
+}
+
+@keyframes todo-rise { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.99); } }
+@keyframes todo-pop { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
+body[data-theme] [data-stat-value] { animation: todo-pop .5s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  body[data-theme]::before, body[data-theme]::after { display: none; }
+}

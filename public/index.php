@@ -20,10 +20,19 @@ $defaultAvatarUrl = DEFAULT_AVATAR;
 $themePreference  = ($currentUser['theme_preference'] ?? 'dark') === 'light' ? 'light' : 'dark';
 
 // ── Request filters ───────────────────────────────────────────────────────────
-$status = isset($_GET['status']) ? trim($_GET['status'])  : '';
-$search = isset($_GET['search']) ? trim($_GET['search'])  : '';
-$sort   = isset($_GET['sort'])   ? trim($_GET['sort'])    : 'latest';
-$isAjax = ($_GET['ajax'] ?? '') === 'tasks';
+$status   = isset($_GET['status'])   ? trim($_GET['status'])   : '';
+$search   = isset($_GET['search'])   ? trim($_GET['search'])   : '';
+$sort     = isset($_GET['sort'])     ? trim($_GET['sort'])     : 'latest';
+$category = isset($_GET['category']) ? trim($_GET['category']) : '';
+$isAjax   = ($_GET['ajax'] ?? '') === 'tasks';
+
+// Categories for the filter dropdown.
+try {
+    $categoryRows = $conn->query('SELECT id, name FROM categories ORDER BY name ASC')->fetchAll();
+} catch (PDOException $e) {
+    $categoryRows = [];
+    error_log('Category query error: ' . $e->getMessage());
+}
 
 function escapeLikeTerm(string $value): string
 {
@@ -66,6 +75,11 @@ if ($search !== '') {
     $params[':search'] = '%' . escapeLikeTerm($search) . '%';
 }
 
+if ($category !== '') {
+    $conditions[]        = 'c.name = :category';
+    $params[':category'] = $category;
+}
+
 $where   = 'WHERE ' . implode(' AND ', $conditions);
 $orderBy = match ($sort) {
     'oldest'   => 'ORDER BY t.id ASC',
@@ -105,12 +119,28 @@ if (!empty($tasks)) {
 }
 
 // ── Analytics counters ────────────────────────────────────────────────────────
-$total_tasks     = count($tasks);
+// Computed from ALL of the user's tasks, so searching/filtering never changes
+// the headline numbers.
+try {
+    $allStmt = $conn->prepare(
+        "SELECT t.* FROM tasks t
+         LEFT JOIN task_categories tc ON tc.task_id = t.id
+         LEFT JOIN categories c       ON c.id = tc.category_id
+         WHERE t.user_id = :user_id"
+    );
+    $allStmt->execute([':user_id' => $_SESSION['user_id']]);
+    $allTasks = $allStmt->fetchAll();
+} catch (PDOException $e) {
+    $allTasks = [];
+    error_log('Analytics query error: ' . $e->getMessage());
+}
+
+$total_tasks     = count($allTasks);
 $completed_tasks = 0;
 $pending_tasks   = 0;
 $overdue_tasks   = 0;
 
-foreach ($tasks as $task) {
+foreach ($allTasks as $task) {
     if ($task['status'] === 'completed') {
         $completed_tasks++;
     } else {
@@ -158,28 +188,42 @@ require '../includes/layouts/app.php';
                    placeholder="Search tasks..."
                    value="<?= htmlspecialchars($search) ?>"
                    class="search-input w-full rounded-2xl px-5 py-4 bg-slate-900/80 text-white placeholder-slate-400 border border-white/10 shadow-[0_18px_45px_rgba(15,23,42,0.24)] hover:shadow-[0_22px_55px_rgba(15,23,42,0.32)] focus:outline-none focus:border-blue-400/50 focus:ring-4 focus:ring-blue-500/20 focus:shadow-[0_24px_65px_rgba(59,130,246,0.18)] transition-all duration-300">
-            <input type="hidden" name="status" value="<?= htmlspecialchars($status) ?>">
-            <input type="hidden" name="sort"   value="<?= htmlspecialchars($sort) ?>">
+            <input type="hidden" name="status"   value="<?= htmlspecialchars($status) ?>">
+            <input type="hidden" name="sort"     value="<?= htmlspecialchars($sort) ?>">
+            <input type="hidden" name="category" value="<?= htmlspecialchars($category) ?>">
         </form>
 
         <!-- Filters + sort -->
-        <div class="flex justify-between items-center mb-6">
-            <div class="flex gap-3">
-                <a href="?status=&amp;search=<?= urlencode($search) ?>&amp;sort=<?= urlencode($sort) ?>"
-                   data-status-filter=""
-                   class="px-5 py-2 rounded-lg shadow text-white <?= ($status === '') ? 'bg-blue-500' : 'bg-gray-400' ?>">All</a>
-                <a href="?status=pending&amp;search=<?= urlencode($search) ?>&amp;sort=<?= urlencode($sort) ?>"
-                   data-status-filter="pending"
-                   class="px-5 py-2 rounded-lg shadow text-white <?= ($status === 'pending') ? 'bg-yellow-500' : 'bg-gray-400' ?>">Pending</a>
-                <a href="?status=completed&amp;search=<?= urlencode($search) ?>&amp;sort=<?= urlencode($sort) ?>"
-                   data-status-filter="completed"
-                   class="px-5 py-2 rounded-lg shadow text-white <?= ($status === 'completed') ? 'bg-green-500' : 'bg-gray-400' ?>">Completed</a>
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+            <div class="flex flex-wrap gap-3">
+                <a href="?status=&amp;search=<?= urlencode($search) ?>&amp;sort=<?= urlencode($sort) ?>&amp;category=<?= urlencode($category) ?>"
+                   data-status-filter="" class="px-5 py-2 rounded-lg <?= ($status === '') ? 'is-active' : '' ?>">All</a>
+                <a href="?status=pending&amp;search=<?= urlencode($search) ?>&amp;sort=<?= urlencode($sort) ?>&amp;category=<?= urlencode($category) ?>"
+                   data-status-filter="pending" class="px-5 py-2 rounded-lg <?= ($status === 'pending') ? 'is-active' : '' ?>">Pending</a>
+                <a href="?status=completed&amp;search=<?= urlencode($search) ?>&amp;sort=<?= urlencode($sort) ?>&amp;category=<?= urlencode($category) ?>"
+                   data-status-filter="completed" class="px-5 py-2 rounded-lg <?= ($status === 'completed') ? 'is-active' : '' ?>">Completed</a>
             </div>
 
-            <div class="flex gap-4 items-center">
-                <form method="GET" id="sort-form">
+            <div class="flex flex-wrap gap-4 items-center">
+                <form method="GET" id="category-form">
                     <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
                     <input type="hidden" name="status" value="<?= htmlspecialchars($status) ?>">
+                    <input type="hidden" name="sort"   value="<?= htmlspecialchars($sort) ?>">
+                    <select name="category" id="category-select" aria-label="Filter by category"
+                            class="px-4 py-3 rounded-lg">
+                        <option value="">All categories</option>
+                        <?php foreach ($categoryRows as $cat): ?>
+                            <option value="<?= htmlspecialchars($cat['name']) ?>" <?= $category === $cat['name'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($cat['name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </form>
+
+                <form method="GET" id="sort-form">
+                    <input type="hidden" name="search"   value="<?= htmlspecialchars($search) ?>">
+                    <input type="hidden" name="status"   value="<?= htmlspecialchars($status) ?>">
+                    <input type="hidden" name="category" value="<?= htmlspecialchars($category) ?>">
                     <select name="sort" id="sort-select"
                             class="bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600">
                         <option value="latest"   <?= $sort === 'latest'   ? 'selected' : '' ?>>Latest</option>
@@ -189,8 +233,7 @@ require '../includes/layouts/app.php';
                     </select>
                 </form>
 
-                <a href="tasks/create.php"
-                   class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-lg shadow">+ Add New Task</a>
+                <a href="tasks/create.php" class="btn btn--accent px-5 py-3 rounded-lg shadow">+ Add New Task</a>
             </div>
         </div>
 
