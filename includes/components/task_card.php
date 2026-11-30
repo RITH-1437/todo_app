@@ -56,6 +56,7 @@
             <div class="task-card__btns">
                 <!-- Quick complete: no need to open the edit form -->
                 <form method="POST" action="tasks/toggle.php" class="inline">
+                    <?= csrfField() ?>
                     <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
                     <button type="submit" class="task-btn task-btn--done"
                             aria-label="<?= $task['status'] === 'completed' ? 'Reopen task' : 'Mark task complete' ?>">
@@ -66,6 +67,7 @@
                    aria-label="Edit task">Edit</a>
                 <form method="POST" action="tasks/delete.php" class="inline"
                       onsubmit="return confirm('Delete this task?')">
+                    <?= csrfField() ?>
                     <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
                     <button type="submit" class="task-btn task-btn--delete" aria-label="Delete task">Delete</button>
                 </form>
@@ -76,6 +78,7 @@
     <!-- Comment form -->
     <div class="mt-5">
         <form method="POST" action="comments/store.php" class="comment-form">
+            <?= csrfField() ?>
             <input type="hidden" name="task_id" value="<?= (int) $task['id'] ?>">
             <input type="text" name="message" placeholder="Add comment…" aria-label="Add a comment" required
                    class="comment-input <?= $isOverdue ? 'overdue-input' : '' ?>">

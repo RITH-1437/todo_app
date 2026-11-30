@@ -176,3 +176,43 @@ function fetchCurrentUser(PDO $conn, array $columns): ?array
 
     return $user;
 }
+
+// ── CSRF Protection ───────────────────────────────────────────────────────────
+
+/**
+ * Return (and lazily generate) the per-session CSRF token.
+ */
+function csrfToken(): string
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+
+    return $_SESSION['csrf_token'];
+}
+
+/**
+ * Render a hidden HTML input containing the session CSRF token.
+ */
+function csrfField(): string
+{
+    return '<input type="hidden" name="csrf_token" value="'
+        . htmlspecialchars(csrfToken(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+        . '">';
+}
+
+/**
+ * Verify a submitted CSRF token against the session token in constant time.
+ */
+function verifyCsrfToken(?string $token): bool
+{
+    if (!is_string($token) || $token === '' || empty($_SESSION['csrf_token'])) {
+        return false;
+    }
+
+    return hash_equals($_SESSION['csrf_token'], $token);
+}

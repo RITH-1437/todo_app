@@ -16,6 +16,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?= htmlspecialchars(csrfToken(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <title><?= htmlspecialchars($pageTitle ?? APP_NAME) ?> — <?= APP_NAME ?></title>
     <link rel="stylesheet" href="../assets/css/style.min.css">
 
@@ -89,10 +90,13 @@
                         <span id="theme-toggle-icon"><?= $themePreference === 'dark' ? '☀️' : '🌙' ?></span>
                     </button>
 
-                    <a href="auth/logout.php"
-                       class="mt-1 block rounded-lg px-3 py-2 text-sm text-red-300 transition hover:bg-red-500/10 hover:text-red-200">
-                        Logout
-                    </a>
+                    <form method="POST" action="auth/logout.php" class="mt-1">
+                        <?= csrfField() ?>
+                        <button type="submit"
+                                class="block w-full rounded-lg px-3 py-2 text-left text-sm text-red-300 transition hover:bg-red-500/10 hover:text-red-200">
+                            Logout
+                        </button>
+                    </form>
                 </div>
             </div>
 

@@ -64,7 +64,6 @@ CREATE TABLE `comments` (
 
 LOCK TABLES `comments` WRITE;
 /*!40000 ALTER TABLE `comments` DISABLE KEYS */;
-INSERT INTO `comments` VALUES (3,12,'need to complete hurry up','2026-05-31 22:07:09'),(9,9,'hello','2026-06-01 10:40:20');
 /*!40000 ALTER TABLE `comments` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -116,7 +115,6 @@ CREATE TABLE `task_categories` (
 
 LOCK TABLES `task_categories` WRITE;
 /*!40000 ALTER TABLE `task_categories` DISABLE KEYS */;
-INSERT INTO `task_categories` VALUES (12,2),(13,3),(14,3);
 /*!40000 ALTER TABLE `task_categories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -148,7 +146,6 @@ CREATE TABLE `tasks` (
 
 LOCK TABLES `tasks` WRITE;
 /*!40000 ALTER TABLE `tasks` DISABLE KEYS */;
-INSERT INTO `tasks` VALUES (4,1,'ss sombek','bro rith k ss sombek dea?','pending','2026-05-31 12:36:01','medium',NULL),(5,4,'nik ke','nik ke tver ey','completed','2026-05-31 12:42:06','medium',NULL),(8,3,'Love','Sl o nas zeii leng','pending','2026-05-31 16:58:45','high','2026-06-06'),(9,3,'C#','review this lessons','pending','2026-05-31 17:57:02','low','2026-06-30'),(12,3,'TD1','I need to comlete td1','pending','2026-05-31 19:13:17','low','2026-05-28'),(13,1,'hh','idson','pending','2026-06-01 07:34:41','medium','2026-04-29'),(14,3,'hi','hi','pending','2026-06-01 11:19:49','medium','2026-07-03');
 /*!40000 ALTER TABLE `tasks` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -169,16 +166,16 @@ CREATE TABLE `users` (
   `theme_preference` enum('light','dark') NOT NULL DEFAULT 'dark',
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `users`
 --
+-- Sanitized: user rows and password hashes removed. Run `php scripts/migrate.php` or register via `/auth/register.php`.
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'nairithrin143','nairith@example.com','$2y$12$/hyJ4TTruMoSQWMuMmG2..PY21IAaodmXTn/zQ6i6KmFS1w35n.za','2026-05-31 12:08:26','uploads/avatars/user_1_143d84d84b499f0a_rith.jpg','dark'),(2,'John Doe','john@example.com','$2y$12$/hyJ4TTruMoSQWMuMmG2..PY21IAaodmXTn/zQ6i6KmFS1w35n.za','2026-05-31 12:08:26',NULL,'dark'),(3,'rith143','lyhor@example.com','$2y$12$M1uBHoe/cZgv7MMxiM2eZeeZFtHb7TXc8dExdPQgkLVUEpp3nCswO','2026-05-31 12:33:57','uploads/avatars/user_3_d443b40ad090eb91_rith.jpg','dark'),(4,'test','test@example.com','$2y$12$1KA8BuaSzTPb1/hvEMMMP.jkMVLiqGrHZtNRXEzNmRd0xrvBGsq3q','2026-05-31 12:41:35',NULL,'dark'),(5,'Luna','luna@example.com','$2y$12$aAGx8ry5iLO8BYqbufJGaueCef6R1kqh8UtTIKEXZOifAXnBAApte','2026-05-31 12:47:16',NULL,'dark'),(6,'Lyna','lyna@example.com','$2y$12$GAghvcjL83PKvXXtbdaQROJ0b7ReBu.oiPLeyrXdemO69QvD/rlqG','2026-06-01 10:56:31','uploads/avatars/user_6_c6dc47a269d5f197_lyna.jpg','dark');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
