@@ -16,8 +16,16 @@
     <link rel="stylesheet" href="../../assets/css/style.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../../assets/css/modern.min.css">
+    <style>
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+    </style>
 </head>
 
-<body class="min-h-screen bg-gradient-to-br from-[#0b1120] via-[#111827] to-black flex items-center justify-center px-5">
+<body class="min-h-screen bg-gradient-to-br from-[#0b1120] via-[#111827] to-black flex items-center justify-center px-5 py-8">
 
-    <div class="w-full max-w-md bg-gray-800/80 backdrop-blur-xl border border-gray-700 rounded-2xl shadow-2xl p-7 sm:p-8">
+    <main class="w-full max-w-md bg-gray-800/80 backdrop-blur-xl border border-gray-700 rounded-2xl shadow-2xl p-6 sm:p-8">

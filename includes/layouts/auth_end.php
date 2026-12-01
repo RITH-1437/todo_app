@@ -7,7 +7,7 @@
  *   string[] $pageScripts  Extra <script> src paths
  */
 ?>
-    </div><!-- /auth card -->
+    </main><!-- /auth card -->
 
     <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-3"></div>
 

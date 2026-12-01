@@ -58,18 +58,18 @@
                 <form method="POST" action="tasks/toggle.php" class="inline">
                     <?= csrfField() ?>
                     <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
-                    <button type="submit" class="task-btn task-btn--done"
+                    <button type="submit" class="task-btn task-btn--done inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center"
                             aria-label="<?= $task['status'] === 'completed' ? 'Reopen task' : 'Mark task complete' ?>">
                         <?= $task['status'] === 'completed' ? '↺ Reopen' : '✓ Complete' ?>
                     </button>
                 </form>
-                <a href="tasks/edit.php?id=<?= (int) $task['id'] ?>" class="task-btn task-btn--edit"
+                <a href="tasks/edit.php?id=<?= (int) $task['id'] ?>" class="task-btn task-btn--edit inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center"
                    aria-label="Edit task">Edit</a>
                 <form method="POST" action="tasks/delete.php" class="inline"
                       onsubmit="return confirm('Delete this task?')">
                     <?= csrfField() ?>
                     <input type="hidden" name="id" value="<?= (int) $task['id'] ?>">
-                    <button type="submit" class="task-btn task-btn--delete" aria-label="Delete task">Delete</button>
+                    <button type="submit" class="task-btn task-btn--delete inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center" aria-label="Delete task">Delete</button>
                 </form>
             </div>
         </div>

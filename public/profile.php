@@ -321,10 +321,22 @@ $isDark = $themePreference === 'dark';
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../assets/css/modern.min.css">
+    <style>
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+    </style>
 </head>
 
 <body id="body" data-theme="<?= htmlspecialchars($themePreference) ?>" class="<?= $isDark ? 'bg-slate-950 text-white' : 'bg-gray-100 text-slate-900' ?> min-h-screen transition duration-300">
-    <main class="mx-auto max-w-6xl px-5 py-10 lg:px-8">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
+        Skip to main content
+    </a>
+    <main id="main-content" class="mx-auto max-w-6xl px-5 py-10 lg:px-8">
         <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <a id="profile-back-link" href="index.php" class="<?= $isDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-900' ?> text-sm font-medium transition">
@@ -369,8 +381,9 @@ $isDark = $themePreference === 'dark';
                     <p class="profile-muted <?= $isDark ? 'text-slate-400' : 'text-slate-500' ?> mt-1 text-sm">Update the display name shown across your dashboard.</p>
                     <form method="POST" class="mt-6 grid gap-4 sm:grid-cols-[1fr_auto]">
                         <input type="hidden" name="action" value="update_profile">
-                        <input type="text" name="name" value="<?= htmlspecialchars($user['name']) ?>" required class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
-                        <button type="submit" class="rounded-2xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-blue-700">
+                        <label for="profile-name" class="sr-only">Username</label>
+                        <input id="profile-name" type="text" name="name" autocomplete="name" value="<?= htmlspecialchars($user['name']) ?>" required class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
+                        <button type="submit" class="min-h-[44px] rounded-2xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-blue-700">
                             Save
                         </button>
                     </form>
@@ -381,12 +394,19 @@ $isDark = $themePreference === 'dark';
                     <p class="profile-muted <?= $isDark ? 'text-slate-400' : 'text-slate-500' ?> mt-1 text-sm">Use a secure password with at least 6 characters.</p>
                     <form method="POST" class="mt-6 grid gap-4">
                         <input type="hidden" name="action" value="update_password">
-                        <input type="password" name="current_password" placeholder="Current password" required class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
+                        <label for="current-password" class="sr-only">Current password</label>
+                        <input id="current-password" type="password" name="current_password" autocomplete="current-password" placeholder="Current password" required class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
                         <div class="grid gap-4 sm:grid-cols-2">
-                            <input type="password" name="new_password" placeholder="New password" required class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
-                            <input type="password" name="confirm_password" placeholder="Confirm password" required class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
+                            <div>
+                                <label for="new-password" class="sr-only">New password</label>
+                                <input id="new-password" type="password" name="new_password" autocomplete="new-password" placeholder="New password" required class="profile-input w-full rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
+                            </div>
+                            <div>
+                                <label for="confirm-password" class="sr-only">Confirm new password</label>
+                                <input id="confirm-password" type="password" name="confirm_password" autocomplete="new-password" placeholder="Confirm password" required class="profile-input w-full rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
+                            </div>
                         </div>
-                        <button type="submit" class="w-full rounded-2xl bg-slate-900 px-6 py-4 font-semibold text-white shadow-lg shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-black sm:w-auto sm:justify-self-start">
+                        <button type="submit" class="min-h-[44px] w-full rounded-2xl bg-slate-900 px-6 py-4 font-semibold text-white shadow-lg shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-black sm:w-auto sm:justify-self-start">
                             Change Password
                         </button>
                     </form>
@@ -397,11 +417,12 @@ $isDark = $themePreference === 'dark';
                     <p class="profile-muted <?= $isDark ? 'text-slate-400' : 'text-slate-500' ?> mt-1 text-sm">This preference is saved to your account and loaded after login.</p>
                     <form id="theme-preference-form" method="POST" class="mt-6 flex flex-col gap-4 sm:flex-row">
                         <input type="hidden" name="action" value="update_theme">
-                        <select name="theme_preference" class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white' : 'border-slate-200 bg-white text-slate-900' ?>">
+                        <label for="theme-preference-select" class="sr-only">Theme preference</label>
+                        <select id="theme-preference-select" name="theme_preference" class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white' : 'border-slate-200 bg-white text-slate-900' ?>">
                             <option value="dark" <?= $themePreference === 'dark' ? 'selected' : '' ?>>Dark mode</option>
                             <option value="light" <?= $themePreference === 'light' ? 'selected' : '' ?>>Light mode</option>
                         </select>
-                        <button type="submit" class="rounded-2xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-blue-700">
+                        <button type="submit" class="min-h-[44px] rounded-2xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-blue-700">
                             Save Theme
                         </button>
                     </form>

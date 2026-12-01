@@ -8,6 +8,7 @@
  *   string[] $pageScripts  Extra <script> src tags to append
  */
 ?>
+        </main>
     </div><!-- /max-w-7xl container -->
 
     <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-3"></div>

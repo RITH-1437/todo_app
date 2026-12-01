@@ -55,25 +55,34 @@ require '../../includes/layouts/auth.php';
         <h1 class="text-3xl font-bold text-white mb-6">Register</h1>
 
         <form method="POST" class="space-y-4">
-            <input type="text" name="name"
-                   placeholder="Enter name"
-                   value="<?= htmlspecialchars($_POST['name'] ?? '') ?>"
-                   required
-                   class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            <div>
+                <label for="register-name" class="sr-only">Full name</label>
+                <input id="register-name" type="text" name="name" autocomplete="name"
+                       placeholder="Enter name"
+                       value="<?= htmlspecialchars($_POST['name'] ?? '') ?>"
+                       required
+                       class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            </div>
 
-            <input type="email" name="email"
-                   placeholder="Enter email"
-                   value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
-                   required
-                   class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            <div>
+                <label for="register-email" class="sr-only">Email address</label>
+                <input id="register-email" type="email" name="email" autocomplete="email"
+                       placeholder="Enter email"
+                       value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
+                       required
+                       class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            </div>
 
-            <input type="password" name="password"
-                   placeholder="Enter password (min 8 characters)"
-                   required
-                   class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            <div>
+                <label for="register-password" class="sr-only">Password</label>
+                <input id="register-password" type="password" name="password" autocomplete="new-password"
+                       placeholder="Enter password (min 8 characters)"
+                       required
+                       class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            </div>
 
             <button type="submit" name="register"
-                    class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl py-3 transition duration-200 shadow-lg shadow-green-500/20">
+                    class="w-full min-h-[44px] bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl py-3 transition duration-200 shadow-lg shadow-green-500/20">
                 Register
             </button>
         </form>

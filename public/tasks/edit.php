@@ -99,61 +99,89 @@ if (isset($_POST['update_task'])) {
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../../assets/css/modern.min.css">
     <link rel="stylesheet" href="../../assets/css/style.min.css">
+    <style>
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+    </style>
 </head>
-<body id="body" class="bg-gray-100 min-h-screen py-10 px-5 transition">
+<body id="body" class="bg-gray-100 min-h-screen py-8 sm:py-10 px-4 sm:px-5 transition">
 
-    <div class="max-w-3xl mx-auto">
+    <main class="max-w-3xl mx-auto">
 
-        <div class="flex justify-between items-center mb-8">
-            <h1 id="edit-title" class="text-5xl font-bold text-gray-800">Edit Task</h1>
-            <a href="../index.php" class="bg-gray-700 hover:bg-gray-800 text-white px-5 py-3 rounded-xl">Back</a>
-        </div>
+        <header class="flex flex-wrap justify-between items-center gap-4 mb-8">
+            <h1 id="edit-title" class="text-3xl sm:text-5xl font-bold text-gray-800">Edit Task</h1>
+            <a href="../index.php" class="inline-flex min-h-[44px] items-center bg-gray-700 hover:bg-gray-800 text-white px-5 py-3 rounded-xl transition">Back</a>
+        </header>
 
         <form method="POST" class="space-y-6">
             <input type="hidden" name="update_task" value="1">
 
-            <input type="text" name="title"
-                   value="<?= htmlspecialchars($task['title']) ?>" required
-                   class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
+            <div>
+                <label for="edit-task-title" class="sr-only">Task title</label>
+                <input id="edit-task-title" type="text" name="title"
+                       value="<?= htmlspecialchars($task['title']) ?>" required
+                       class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
+            </div>
 
-            <textarea name="description" rows="6"
-                      class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input"><?= htmlspecialchars($task['description']) ?></textarea>
-
-            <div class="grid md:grid-cols-2 gap-5">
-                <select name="status" class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
-                    <option value="pending"   <?= $task['status'] === 'pending'   ? 'selected' : '' ?>>Pending</option>
-                    <option value="completed" <?= $task['status'] === 'completed' ? 'selected' : '' ?>>Completed</option>
-                </select>
-
-                <select name="priority" class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
-                    <option value="high"   <?= $task['priority'] === 'high'   ? 'selected' : '' ?>>High Priority</option>
-                    <option value="medium" <?= $task['priority'] === 'medium' ? 'selected' : '' ?>>Medium Priority</option>
-                    <option value="low"    <?= $task['priority'] === 'low'    ? 'selected' : '' ?>>Low Priority</option>
-                </select>
+            <div>
+                <label for="edit-task-description" class="sr-only">Task description</label>
+                <textarea id="edit-task-description" name="description" rows="6"
+                          class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input"><?= htmlspecialchars($task['description']) ?></textarea>
             </div>
 
             <div class="grid md:grid-cols-2 gap-5">
-                <input type="date" name="due_date"
-                       value="<?= htmlspecialchars($task['due_date'] ?? '') ?>"
-                       class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
+                <div>
+                    <label for="edit-task-status" class="sr-only">Task status</label>
+                    <select id="edit-task-status" name="status" class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
+                        <option value="pending"   <?= $task['status'] === 'pending'   ? 'selected' : '' ?>>Pending</option>
+                        <option value="completed" <?= $task['status'] === 'completed' ? 'selected' : '' ?>>Completed</option>
+                    </select>
+                </div>
 
-                <select name="category_id" class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
-                    <?php foreach ($categories as $category): ?>
-                        <option value="<?= (int) $category['id'] ?>"
-                                <?= (int) $task['category_id'] === (int) $category['id'] ? 'selected' : '' ?>>
-                            <?= htmlspecialchars($category['name']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
+                <div>
+                    <label for="edit-task-priority" class="sr-only">Task priority</label>
+                    <select id="edit-task-priority" name="priority" class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
+                        <option value="high"   <?= $task['priority'] === 'high'   ? 'selected' : '' ?>>High Priority</option>
+                        <option value="medium" <?= $task['priority'] === 'medium' ? 'selected' : '' ?>>Medium Priority</option>
+                        <option value="low"    <?= $task['priority'] === 'low'    ? 'selected' : '' ?>>Low Priority</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+                <div>
+                    <label for="edit-task-due-date" class="sr-only">Due date</label>
+                    <input id="edit-task-due-date" type="date" name="due_date"
+                           value="<?= htmlspecialchars($task['due_date'] ?? '') ?>"
+                           class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
+                </div>
+
+                <div>
+                    <label for="edit-task-category" class="sr-only">Category</label>
+                    <select id="edit-task-category" name="category_id" class="w-full border border-gray-300 rounded-xl px-5 py-4 focus:outline-none focus:ring-4 focus:ring-blue-300 bg-white text-gray-800 edit-input">
+                        <?php foreach ($categories as $category): ?>
+                            <option value="<?= (int) $category['id'] ?>"
+                                    <?= (int) $task['category_id'] === (int) $category['id'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($category['name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
             </div>
 
             <button type="submit"
-                    class="w-full bg-indigo-500 hover:bg-indigo-600 text-white py-4 rounded-xl text-lg font-semibold transition">
+                    class="w-full min-h-[44px] bg-indigo-500 hover:bg-indigo-600 text-white py-4 rounded-xl text-lg font-semibold transition">
                 Update Task
             </button>
         </form>
 
-    </div>
+    </main>
 
     <script src="../../assets/js/edit.min.js"></script>
 </body>

@@ -182,6 +182,7 @@ require '../includes/layouts/app.php';
 
         <!-- Search bar -->
         <form id="search-form" method="GET" class="mb-6">
+            <label for="search-input" class="sr-only">Search tasks</label>
             <input id="search-input"
                    type="text"
                    name="search"
@@ -224,7 +225,8 @@ require '../includes/layouts/app.php';
                     <input type="hidden" name="search"   value="<?= htmlspecialchars($search) ?>">
                     <input type="hidden" name="status"   value="<?= htmlspecialchars($status) ?>">
                     <input type="hidden" name="category" value="<?= htmlspecialchars($category) ?>">
-                    <select name="sort" id="sort-select"
+                    <label for="sort-select" class="sr-only">Sort tasks</label>
+                    <select name="sort" id="sort-select" aria-label="Sort tasks"
                             class="bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600">
                         <option value="latest"   <?= $sort === 'latest'   ? 'selected' : '' ?>>Latest</option>
                         <option value="oldest"   <?= $sort === 'oldest'   ? 'selected' : '' ?>>Oldest</option>
@@ -233,7 +235,7 @@ require '../includes/layouts/app.php';
                     </select>
                 </form>
 
-                <a href="tasks/create.php" class="btn btn--accent px-5 py-3 rounded-lg shadow">+ Add New Task</a>
+                <a href="tasks/create.php" class="btn btn--accent inline-flex min-h-[44px] items-center px-5 py-3 rounded-lg shadow">+ Add New Task</a>
             </div>
         </div>
 
@@ -259,7 +261,7 @@ require '../includes/layouts/app.php';
             <!-- Donut chart -->
             <div class="flex items-center">
                 <div id="chart-card"
-                     class="chart-card w-full min-h-[360px] lg:min-h-full bg-white/[0.07] backdrop-blur-xl border border-white/10 rounded-2xl p-8 lg:p-10 shadow-[0_24px_80px_rgba(15,23,42,0.42)] flex flex-col items-center justify-center transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300/20 hover:shadow-[0_26px_90px_rgba(14,165,233,0.16)]">
+                     class="chart-card w-full min-h-[320px] sm:min-h-[360px] lg:min-h-full bg-white/[0.07] backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_24px_80px_rgba(15,23,42,0.42)] flex flex-col items-center justify-center transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300/20 hover:shadow-[0_26px_90px_rgba(14,165,233,0.16)]">
                     <h2 class="chart-title w-full text-white text-2xl font-bold mb-8 tracking-tight transition-colors duration-300">Task Status</h2>
                     <div class="w-full flex flex-1 items-center justify-center">
                         <canvas id="taskChart" class="!max-w-[360px] !max-h-[360px] aspect-square"></canvas>

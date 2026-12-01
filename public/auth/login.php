@@ -43,19 +43,25 @@ require '../../includes/layouts/auth.php';
         <h1 class="text-3xl font-bold text-white mb-6">Login</h1>
 
         <form method="POST" class="space-y-4">
-            <input type="email" name="email"
-                   placeholder="Enter email"
-                   value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
-                   required
-                   class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            <div>
+                <label for="login-email" class="sr-only">Email address</label>
+                <input id="login-email" type="email" name="email" autocomplete="email"
+                       placeholder="Enter email"
+                       value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
+                       required
+                       class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            </div>
 
-            <input type="password" name="password"
-                   placeholder="Enter password"
-                   required
-                   class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            <div>
+                <label for="login-password" class="sr-only">Password</label>
+                <input id="login-password" type="password" name="password" autocomplete="current-password"
+                       placeholder="Enter password"
+                       required
+                       class="w-full bg-gray-900 text-white border border-gray-700 placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+            </div>
 
             <button type="submit" name="login"
-                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl py-3 transition duration-200 shadow-lg shadow-blue-500/20">
+                    class="w-full min-h-[44px] bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl py-3 transition duration-200 shadow-lg shadow-blue-500/20">
                 Login
             </button>
         </form>
