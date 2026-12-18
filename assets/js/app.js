@@ -294,9 +294,18 @@ async function saveThemePreference(theme) {
     const fd = new FormData();
     fd.append('action', 'update_theme');
     fd.append('theme_preference', theme);
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+    if (csrfToken) fd.append('csrf_token', csrfToken);
 
     try {
-        const res  = await fetch('profile.php', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        const res  = await fetch('profile.php', {
+            method: 'POST',
+            body: fd,
+            headers: {
+                Accept: 'application/json',
+                ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}),
+            },
+        });
         const data = await res.json();
         if (!res.ok || !data.success) throw new Error(data.message || 'Could not save theme.');
         if (window.showToast) window.showToast(data.message || 'Theme changed.', 'success');

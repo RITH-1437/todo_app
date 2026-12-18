@@ -85,7 +85,11 @@ function timeAgo(?string $datetime): string
  */
 function formatDate(string $date, string $format = 'M d, Y'): string
 {
-    return date($format, strtotime($date));
+    $timestamp = strtotime($date);
+    if ($timestamp === false) {
+        return htmlspecialchars($date, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+    return date($format, $timestamp);
 }
 
 /**
@@ -103,7 +107,11 @@ function isTaskOverdue(array $task): bool
  */
 function daysOverdue(string $dueDate): int
 {
-    return (int) (new DateTime())->diff(new DateTime($dueDate))->days;
+    try {
+        return (int) (new DateTimeImmutable('today'))->diff(new DateTimeImmutable($dueDate))->days;
+    } catch (Throwable $e) {
+        return 0;
+    }
 }
 
 // ── Security / Sanitization ───────────────────────────────────────────────────

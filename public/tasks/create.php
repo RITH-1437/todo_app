@@ -56,7 +56,9 @@ if (isset($_POST['create_task'])) {
 
     $validPriorities = ['low', 'medium', 'high'];
 
-    if ($title === '') {
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
+        $formError = 'Invalid or expired form token. Please try again.';
+    } elseif ($title === '') {
         $formError = 'Task title is required.';
     } elseif (!in_array($priority, $validPriorities, true)) {
         $formError = 'Invalid priority selected.';
@@ -171,6 +173,8 @@ if (isset($_POST['create_task'])) {
 
     <link rel="stylesheet" href="../../assets/css/style.min.css">
 
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class'
@@ -187,7 +191,6 @@ if (isset($_POST['create_task'])) {
         document.documentElement.classList.toggle('dark', initialTheme === 'dark');
     </script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../../assets/css/modern.min.css">
 
 </head>
@@ -229,6 +232,7 @@ if (isset($_POST['create_task'])) {
 
                         <form method="POST" class="space-y-4 sm:space-y-5" id="create-task-form">
 
+                            <?= csrfField() ?>
                             <input type="hidden" name="create_task" value="1">
 
                             <div class="grid gap-4 sm:gap-5">

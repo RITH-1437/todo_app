@@ -14,36 +14,40 @@ $toast  = null;
 $errors = [];
 
 if (isset($_POST['register'])) {
-    $name     = trim($_POST['name']     ?? '');
-    $email    = trim($_POST['email']    ?? '');
-    $password = trim($_POST['password'] ?? '');
-
-    if ($name === '')                                    { $errors[] = 'Name is required.'; }
-    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) { $errors[] = 'A valid email is required.'; }
-    if (strlen($password) < 8)                          { $errors[] = 'Password must be at least 8 characters.'; }
-
-    if (empty($errors)) {
-        // Check email uniqueness
-        $check = $conn->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
-        $check->execute([':email' => $email]);
-        if ($check->fetch()) {
-            $errors[] = 'An account with that email already exists.';
-        }
-    }
-
-    if (empty($errors)) {
-        $stmt = $conn->prepare(
-            'INSERT INTO users (name, email, password) VALUES (:name, :email, :password)'
-        );
-        $stmt->execute([
-            ':name'     => $name,
-            ':email'    => $email,
-            ':password' => password_hash($password, PASSWORD_DEFAULT),
-        ]);
-        setToast('Registration successful! Please log in.', 'success');
-        redirect('login.php');
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
+        $toast = ['message' => 'Invalid or expired session token. Please try again.', 'type' => 'error'];
     } else {
-        $toast = ['message' => implode(' ', $errors), 'type' => 'error'];
+        $name     = trim($_POST['name']     ?? '');
+        $email    = trim($_POST['email']    ?? '');
+        $password = trim($_POST['password'] ?? '');
+
+        if ($name === '')                                    { $errors[] = 'Name is required.'; }
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) { $errors[] = 'A valid email is required.'; }
+        if (strlen($password) < 8)                          { $errors[] = 'Password must be at least 8 characters.'; }
+
+        if (empty($errors)) {
+            // Check email uniqueness
+            $check = $conn->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+            $check->execute([':email' => $email]);
+            if ($check->fetch()) {
+                $errors[] = 'An account with that email already exists.';
+            }
+        }
+
+        if (empty($errors)) {
+            $stmt = $conn->prepare(
+                'INSERT INTO users (name, email, password) VALUES (:name, :email, :password)'
+            );
+            $stmt->execute([
+                ':name'     => $name,
+                ':email'    => $email,
+                ':password' => password_hash($password, PASSWORD_DEFAULT),
+            ]);
+            setToast('Registration successful! Please log in.', 'success');
+            redirect('login.php');
+        } else {
+            $toast = ['message' => implode(' ', $errors), 'type' => 'error'];
+        }
     }
 }
 
@@ -55,6 +59,7 @@ require '../../includes/layouts/auth.php';
         <h1 class="text-3xl font-bold text-white mb-6">Register</h1>
 
         <form method="POST" class="space-y-4">
+            <?= csrfField() ?>
             <div>
                 <label for="register-name" class="sr-only">Full name</label>
                 <input id="register-name" type="text" name="name" autocomplete="name"

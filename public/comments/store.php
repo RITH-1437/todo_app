@@ -3,16 +3,10 @@
 session_start();
 
 require __DIR__ . '/../../config/app.php';
+require __DIR__ . '/../../helpers/functions.php';
 require __DIR__ . '/../../config/database.php';
 
 header('Content-Type: application/json');
-
-function jsonResponse(array $payload, int $status = 200): void
-{
-    http_response_code($status);
-    echo json_encode($payload);
-    exit();
-}
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     jsonResponse([
@@ -26,6 +20,13 @@ if (!isset($_SESSION['user_id'])) {
         'success' => false,
         'message' => 'Please log in again.'
     ], 401);
+}
+
+if (!verifyCsrfToken($_POST['csrf_token'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null))) {
+    jsonResponse([
+        'success' => false,
+        'message' => 'Invalid or expired CSRF token.'
+    ], 403);
 }
 
 $taskId = filter_input(INPUT_POST, 'task_id', FILTER_VALIDATE_INT);

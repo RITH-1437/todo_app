@@ -31,6 +31,11 @@ $categoryStmt = $conn->query('SELECT * FROM categories ORDER BY name ASC');
 $categories   = $categoryStmt->fetchAll();
 
 if (isset($_POST['update_task'])) {
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
+        setToast('Invalid or expired form token. Please try again.', 'error');
+        redirect("edit.php?id={$id}");
+    }
+
     $title       = trim($_POST['title']       ?? '');
     $description = trim($_POST['description'] ?? '');
     $status      = $_POST['status']      ?? 'pending';
@@ -47,6 +52,12 @@ if (isset($_POST['update_task'])) {
     elseif (!in_array($status, $validStatuses, true))          { $error = 'Invalid status.'; }
     elseif (!in_array($priority, $validPriorities, true))      { $error = 'Invalid priority.'; }
     elseif (!in_array($category_id, $categoryIds, true))       { $error = 'Invalid category.'; }
+    elseif ($due_date !== '') {
+        $dueDateObject = DateTime::createFromFormat('Y-m-d', $due_date);
+        if (!$dueDateObject || $dueDateObject->format('Y-m-d') !== $due_date) {
+            $error = 'Invalid due date.';
+        }
+    }
 
     if ($error) {
         setToast($error, 'error');
@@ -120,6 +131,7 @@ if (isset($_POST['update_task'])) {
         </header>
 
         <form method="POST" class="space-y-6">
+            <?= csrfField() ?>
             <input type="hidden" name="update_task" value="1">
 
             <div>

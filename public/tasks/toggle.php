@@ -6,7 +6,7 @@
 require '../../includes/auth.php';
 require '../../config/database.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['id'])) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['id']) || !verifyCsrfToken($_POST['csrf_token'] ?? null)) {
     setToast('Invalid request.', 'error');
     redirect('../index.php');
 }

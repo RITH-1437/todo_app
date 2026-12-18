@@ -71,6 +71,18 @@ $toast = getToast();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
+    $csrfToken = $_POST['csrf_token'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? null);
+
+    if (!verifyCsrfToken($csrfToken)) {
+        if ($action === 'update_theme' || str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
+            jsonResponse([
+                'success' => false,
+                'message' => 'Invalid or expired CSRF token.'
+            ], 403);
+        }
+
+        redirectWithToast('Invalid or expired session token. Please try again.', 'error');
+    }
 
     if ($action === 'update_theme') {
         if (!userColumnExists($userColumns, 'theme_preference')) {
@@ -308,6 +320,7 @@ $isDark = $themePreference === 'dark';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?= htmlspecialchars(csrfToken(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     <title>Profile Settings</title>
     <link rel="stylesheet" href="../assets/css/style.min.css">
     <script>
@@ -361,6 +374,7 @@ $isDark = $themePreference === 'dark';
                 </div>
 
                 <form id="avatar-upload-form" method="POST" enctype="multipart/form-data" class="mt-8 space-y-4">
+                    <?= csrfField() ?>
                     <input type="hidden" name="action" value="upload_avatar">
                     <label class="profile-muted <?= $isDark ? 'text-slate-300' : 'text-slate-600' ?> block text-sm font-medium" for="avatar-input">
                         Upload profile image
@@ -380,6 +394,7 @@ $isDark = $themePreference === 'dark';
                     <h2 class="text-xl font-bold">Username</h2>
                     <p class="profile-muted <?= $isDark ? 'text-slate-400' : 'text-slate-500' ?> mt-1 text-sm">Update the display name shown across your dashboard.</p>
                     <form method="POST" class="mt-6 grid gap-4 sm:grid-cols-[1fr_auto]">
+                        <?= csrfField() ?>
                         <input type="hidden" name="action" value="update_profile">
                         <label for="profile-name" class="sr-only">Username</label>
                         <input id="profile-name" type="text" name="name" autocomplete="name" value="<?= htmlspecialchars($user['name']) ?>" required class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
@@ -393,6 +408,7 @@ $isDark = $themePreference === 'dark';
                     <h2 class="text-xl font-bold">Password</h2>
                     <p class="profile-muted <?= $isDark ? 'text-slate-400' : 'text-slate-500' ?> mt-1 text-sm">Use a secure password with at least 6 characters.</p>
                     <form method="POST" class="mt-6 grid gap-4">
+                        <?= csrfField() ?>
                         <input type="hidden" name="action" value="update_password">
                         <label for="current-password" class="sr-only">Current password</label>
                         <input id="current-password" type="password" name="current_password" autocomplete="current-password" placeholder="Current password" required class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white placeholder-slate-400' : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400' ?>">
@@ -416,6 +432,7 @@ $isDark = $themePreference === 'dark';
                     <h2 class="text-xl font-bold">Theme Preference</h2>
                     <p class="profile-muted <?= $isDark ? 'text-slate-400' : 'text-slate-500' ?> mt-1 text-sm">This preference is saved to your account and loaded after login.</p>
                     <form id="theme-preference-form" method="POST" class="mt-6 flex flex-col gap-4 sm:flex-row">
+                        <?= csrfField() ?>
                         <input type="hidden" name="action" value="update_theme">
                         <label for="theme-preference-select" class="sr-only">Theme preference</label>
                         <select id="theme-preference-select" name="theme_preference" class="profile-input rounded-2xl border px-5 py-4 transition focus:outline-none focus:ring-4 focus:ring-blue-500/20 <?= $isDark ? 'border-white/10 bg-slate-900/80 text-white' : 'border-slate-200 bg-white text-slate-900' ?>">

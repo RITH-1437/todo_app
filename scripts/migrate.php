@@ -1,6 +1,15 @@
 <?php
 
+require __DIR__ . '/../config/app.php';
 require __DIR__ . '/../config/database.php';
+
+$conn->exec(
+    "CREATE TABLE IF NOT EXISTS migrations (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        migration VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )"
+);
 
 $migrationPath = __DIR__ . '/../migrations';
 
@@ -8,7 +17,7 @@ $files = scandir($migrationPath);
 
 foreach ($files as $file) {
 
-    if ($file == '.' || $file == '..') {
+    if ($file === '.' || $file === '..' || pathinfo($file, PATHINFO_EXTENSION) !== 'php') {
         continue;
     }
 

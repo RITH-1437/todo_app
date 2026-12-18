@@ -36,10 +36,17 @@ async function handleCommentSubmit(event) {
     setCommentLoading(button, true);
 
     try {
+        const fd = new FormData(form);
+        const csrfToken = getCsrfToken();
+        if (csrfToken && !fd.has('csrf_token')) fd.append('csrf_token', csrfToken);
+
         const response = await fetch(form.action, {
             method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' },
+            body: fd,
+            headers: {
+                'Accept': 'application/json',
+                ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}),
+            },
         });
 
         let data;
@@ -122,11 +129,16 @@ function enterEditMode(card) {
             const fd = new FormData();
             fd.append('comment_id', commentId);
             fd.append('message', newText);
+            const csrfToken = getCsrfToken();
+            if (csrfToken) fd.append('csrf_token', csrfToken);
 
             const response = await fetch('comments/update.php', {
                 method: 'POST',
                 body: fd,
-                headers: { 'Accept': 'application/json' },
+                headers: {
+                    'Accept': 'application/json',
+                    ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}),
+                },
             });
 
             let data;
@@ -161,11 +173,16 @@ async function deleteComment(card) {
     try {
         const fd = new FormData();
         fd.append('comment_id', card.dataset.commentId);
+        const csrfToken = getCsrfToken();
+        if (csrfToken) fd.append('csrf_token', csrfToken);
 
         const response = await fetch('comments/delete.php', {
             method: 'POST',
             body: fd,
-            headers: { 'Accept': 'application/json' },
+            headers: {
+                'Accept': 'application/json',
+                ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {}),
+            },
         });
 
         let data;
@@ -233,6 +250,10 @@ function setCommentLoading(button, isLoading) {
     button.textContent = isLoading ? 'Adding...' : button.dataset.defaultText;
     button.classList.toggle('opacity-70', isLoading);
     button.classList.toggle('cursor-not-allowed', isLoading);
+}
+
+function getCsrfToken() {
+    return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 }
 
 function showCommentToast(message, type = 'info') {
